@@ -280,49 +280,28 @@ The package uses `hatch-vcs` for dynamic versioning:
 ### Changelog Generation
 
 Powered by [git-cliff](https://git-cliff.org/):
-- Configuration in `cliff.toml`
-- Commits grouped by type:
-  - 🚀 Features (`feat:`)
-  - 🐛 Bug Fixes (`fix:`)
-  - 🚜 Refactor (`refactor:`)
-  - 📚 Documentation (`docs`)
-  - 📚 Testing (`tests`)
-  - ⚙️ Miscellaneous Tasks (`chore:`)
+- Configuration is the org's `cliff.toml`
+  ([`Malmo-Skyttegille-Pistolsektionen/.github`](https://github.com/Malmo-Skyttegille-Pistolsektionen/.github/blob/main/.github/cliff.toml)),
+  shared by every repo in the org
+- Commits grouped by type: Security, Features (`feat:`), Bug Fixes (`fix:`),
+  Performance, Refactoring, Documentation, Testing, Style, Reverts,
+  Miscellaneous (`chore:`) and Dependencies (Renovate's dependency updates)
+- `ci(...)` and `build(...)` commits are left out
 - Non-conventional commits are filtered out
-
-### Example Release Changelog
-```markdown
-## 0.1.0 - 2026-02-12
-
-### 🚀 Features
-- *(api)* add support for new competition types
-
-### 🐛 Bug Fixes
-- medals command now works with --card filter
-- *(tests)* fix all integration tests
-
-### 🚜 Refactor
-- implement strategy pattern for result formatters
-- *(docs)* consolidate api documentation into architecture.md
-
-### ⚙️ Miscellaneous Tasks
-- *(ci)* add github release workflow and improve ci
-- *(conf)* update python requirement to 3.13+
-```
 
 ### Local Changelog Preview
 ```bash
 # Install git-cliff
 cargo install git-cliff  # or via package manager
 
-# Generate changelog for latest tag
-git-cliff --latest
+# Fetch the org config
+curl -fsSL https://raw.githubusercontent.com/Malmo-Skyttegille-Pistolsektionen/.github/main/.github/cliff.toml -o /tmp/cliff.toml
 
-# Generate full changelog
-git-cliff
+# Generate changelog for latest tag
+git-cliff --config /tmp/cliff.toml --latest
 
 # Generate changelog for specific range
-git-cliff v0.1.0..HEAD
+git-cliff --config /tmp/cliff.toml v0.1.0..HEAD
 ```
 
 ### Installation from Release

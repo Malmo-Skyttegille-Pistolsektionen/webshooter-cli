@@ -96,11 +96,17 @@ jobs:
       with:
         fetch-depth: 0
     
+    # The org default, so every repo in the org groups release notes alike.
+    - name: Fetch the org's cliff.toml
+      run: |
+        curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY_OWNER}/.github/main/.github/cliff.toml" \
+          -o cliff-org.toml
+
     - name: Generate changelog
       id: git-cliff
       uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
       with:
-        config: cliff.toml
+        config: cliff-org.toml
         args: --verbose --latest --strip all
       env:
         OUTPUT: CHANGELOG.md
