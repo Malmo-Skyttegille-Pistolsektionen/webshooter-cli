@@ -52,7 +52,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mcp = [
-    "mcp==2.4.0",
+    "mcp==2.4.1",
 ]
 
 [project.scripts]
